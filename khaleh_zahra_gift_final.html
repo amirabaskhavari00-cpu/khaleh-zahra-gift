@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fffaf0">
+<title>برای خاله زهرا جون</title>
+<style>
+:root{--gold:#b58a3a;--gold2:#e7cf91;--ink:#51432d;--cream:#fffaf0;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Tahoma,"Vazirmatn",sans-serif;color:var(--ink);background:radial-gradient(circle at top,#fff 0,#fffaf0 58%,#f7edda 100%);padding:24px 14px 50px}
+.wrap{max-width:720px;margin:auto}
+.hero{text-align:center;padding:26px 14px 20px}
+.eyebrow{color:var(--gold);font-size:13px;letter-spacing:.5px}
+h1{font-size:clamp(27px,6vw,42px);margin:12px 0 8px;color:#8e6828}
+.subtitle{font-size:14px;line-height:2;color:#806f53}
+.envelope-area{display:flex;justify-content:center;margin:22px auto 26px}
+.envelope{position:relative;width:min(330px,88vw);height:190px;border:1px solid #d8bd7b;border-radius:12px;background:linear-gradient(145deg,#fff,#f8edcf);box-shadow:0 12px 28px #8f6d3020;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(32deg,transparent 49.6%,#e5d2a5 50%,transparent 50.5%),linear-gradient(-32deg,transparent 49.6%,#e5d2a5 50%,transparent 50.5%);opacity:.8}
+.seal{z-index:1;width:58px;height:58px;border-radius:50%;background:linear-gradient(145deg,#d8b66b,#a97b2c);color:white;display:grid;place-items:center;font-size:26px;box-shadow:0 3px 10px #8b652c40}
+.card{background:#ffffffdc;border:1px solid #eadbb9;border-radius:18px;padding:20px;margin:15px 0;box-shadow:0 8px 24px #8d6c3010}
+.card h2{font-size:18px;color:#96702e;margin:0 0 12px}
+.card p{font-size:15px;line-height:2.15;margin:8px 0}
+button{font-family:inherit;border:0;border-radius:999px;background:linear-gradient(135deg,#c8a45a,#a77b2d);color:white;padding:12px 20px;font-size:14px;cursor:pointer;box-shadow:0 4px 12px #a77b2d25}
+button:active{transform:scale(.98)}
+.center{text-align:center}
+.hidden{display:none}
+.message{background:#fffaf0;border:1px dashed #d5b66f;border-radius:14px;padding:15px;margin-top:14px}
+.countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0}
+.unit{background:#fff8e9;border:1px solid #ead8ad;border-radius:12px;padding:12px 4px;text-align:center}
+.num{font-size:25px;font-weight:bold;color:#9b722d;display:block;font-variant-numeric:tabular-nums}
+.unit small{font-size:11px;color:#806f53}
+.audio-row{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.note{font-size:12px;color:#8c806b;line-height:1.8}
+footer{text-align:center;color:#a28a5c;font-size:12px;margin-top:26px}
+@media(max-width:420px){.card{padding:17px}.countdown{gap:5px}.num{font-size:21px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="hero">
+    <div class="eyebrow">یک هدیه کوچک، از ته دل</div>
+    <h1>برای خاله زهرا جون</h1>
+    <div class="subtitle">با کلی عشق و دلتنگی، این پاکت مخصوص توئه 💛</div>
+    <div class="envelope-area"><div class="envelope" aria-label="پاکت طلایی"><div class="seal">♥</div></div></div>
+    <div class="center"><button id="openLetter">باز کردن هدیه</button></div>
+  </header>
+
+  <section class="card hidden" id="letter">
+    <h2>💌 نامه‌ای برای خاله مهربونم</h2>
+    <p>خاله زهرا جونم، روزت مبارک! 🌷</p>
+    <p>امیدوارم همیشه دلت آروم، لبت خندون و روزگارت پر از اتفاق‌های قشنگ باشه. از ته دل آرزو می‌کنم همیشه سلامت، خوشحال و سربلند باشی و شادی مهمون همیشگی خونه و دلت بمونه.</p>
+    <p>دوستت دارم و برات بهترین‌های دنیا رو می‌خوام.</p>
+    <p><strong>با عشق، از طرف امیرعباس ❤️</strong></p>
+  </section>
+
+  <section class="card">
+    <h2>🎁 پاکت سورپرایز</h2>
+    <p>یه پیام مخفی برات دارم؛ برای دیدنش روی دکمه بزن.</p>
+    <div class="center"><button id="reveal">باز کردن پیام مخفی</button></div>
+    <div class="message hidden" id="secret">
+      <p>خاله زهرا جونم! می‌دونی چقدر منتظر دیدنت هستم؟ فقط چند روز دیگه مونده تا دوازدهم آذر و لحظه‌ای که قدم به ایران می‌ذاری. من با کلی ذوق و خوشحالی منتظرتم...</p>
+      <p><strong>خاله جون، منتظرتم؛ فرودگاه می‌بینمت! ❤️✈️</strong></p>
+      <div class="center"><strong>تا دیدار قشنگمون:</strong></div>
+      <div class="countdown" aria-live="polite">
+        <div class="unit"><span class="num" id="days">--</span><small>روز</small></div>
+        <div class="unit"><span class="num" id="hours">--</span><small>ساعت</small></div>
+        <div class="unit"><span class="num" id="minutes">--</span><small>دقیقه</small></div>
+        <div class="unit"><span class="num" id="seconds">--</span><small>ثانیه</small></div>
+      </div>
+      <div class="note center">زمان قرار: ۱۲ آذر ۱۴۰۵، ساعت ۲۲:۰۰ به وقت ایران</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>🎵 یه آهنگ مخصوص خاله زهرا جون</h2>
+    <p>این آهنگ رو با عشق برات گذاشتم.</p>
+    <div class="audio-row">
+      <button id="playMusic">▶ پخش آهنگ</button>
+      <span class="note" id="musicStatus">برای شنیدن آهنگ دکمه رو بزن</span>
+    </div>
+    <audio id="song" preload="none">
+      <source src="music.mp3" type="audio/mpeg">
+    </audio>
+    <p class="note center">بعداً فایل آهنگت رو در GitHub کنار همین فایل قرار بده و اسمش رو دقیقاً <bdi>music.mp3</bdi> بگذار.</p>
+  </section>
+  <footer>ساخته‌شده با عشق برای خاله زهرا جون ✨</footer>
+</main>
+<script>
+const openLetter=document.getElementById('openLetter');
+openLetter.addEventListener('click',()=>{document.getElementById('letter').classList.remove('hidden');openLetter.textContent='نامه باز شد 💛';openLetter.disabled=true;});
+document.getElementById('reveal').addEventListener('click',()=>{document.getElementById('secret').classList.remove('hidden');document.getElementById('reveal').textContent='پیام سورپرایز باز شد ❤️';});
+const target=new Date('2026-12-03T22:00:00+03:30').getTime();
+function tick(){
+ let diff=target-Date.now(); if(diff<0)diff=0;
+ const vals={days:Math.floor(diff/86400000),hours:Math.floor(diff%86400000/3600000),minutes:Math.floor(diff%3600000/60000),seconds:Math.floor(diff%60000/1000)};
+ for(const [id,val] of Object.entries(vals))document.getElementById(id).textContent=String(val).padStart(2,'0');
+}
+tick();setInterval(tick,1000);
+const song=document.getElementById('song'),play=document.getElementById('playMusic'),status=document.getElementById('musicStatus');
+play.addEventListener('click',async()=>{
+ if(song.paused){try{await song.play();play.textContent='⏸ توقف آهنگ';status.textContent='در حال پخش...';}catch(e){status.textContent='فایل music.mp3 هنوز در GitHub قرار نگرفته یا نامش درست نیست.';}}
+ else{song.pause();play.textContent='▶ ادامه پخش آهنگ';status.textContent='آهنگ متوقف شد';}
+});
+song.addEventListener('ended',()=>{play.textContent='▶ پخش دوباره آهنگ';status.textContent='آهنگ تمام شد';});
+song.addEventListener('error',()=>{status.textContent='برای پخش، فایل آهنگ را با نام music.mp3 کنار فایل سایت بگذار.';});
+</script>
+</body>
+</html>
