@@ -94,8 +94,6 @@ play.addEventListener('click',async()=>{
  if(song.paused){try{await song.play();play.textContent='⏸ توقف آهنگ';status.textContent='در حال پخش...';}catch(e){status.textContent='فایل music.mp3 هنوز در GitHub قرار نگرفته یا نامش درست نیست.';}}
  else{song.pause();play.textContent='▶ ادامه پخش آهنگ';status.textContent='آهنگ متوقف شد';}
 });
-song.addEventListener('ended',()=>{play.textContent='▶ پخش دوباره آهنگ';status.textContent='آهنگ تمام شد';});
-song.addEventListener('error',()=>{status.textContent='برای پخش، فایل آهنگ را با نام music.mp3 کنار فایل سایت بگذار.';});
 </script>
 </body>
 </html>
