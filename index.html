@@ -16,6 +16,34 @@ h1{font-size:clamp(27px,6vw,42px);margin:12px 0 8px;color:#8e6828}
 .subtitle{font-size:14px;line-height:2;color:#806f53}
 .envelope-area{display:flex;justify-content:center;margin:22px auto 26px}
 .envelope{position:relative;width:min(330px,88vw);height:190px;border:1px solid #d8bd7b;border-radius:12px;background:linear-gradient(145deg,#fff,#f8edcf);box-shadow:0 12px 28px #8f6d3020;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .envelope.opened:before{
+  transform:rotateX(180deg);
+  transform-origin:top;
+  transition:transform 1s ease;
+}
+.envelope:before{
+  transition:transform 1s ease;
+}
+.letter-inside{
+  position:absolute;
+  z-index:2;
+  background:#fffaf0;
+  border-radius:10px;
+  padding:12px;
+  width:90%;
+  bottom:10px;
+  transform:translateY(100%);
+  opacity:0;
+  transition:all 1s ease;
+  font-size:12px;
+}
+.envelope.opened .letter-inside{
+  transform:translateY(-20px);
+  opacity:1;
+}
+.envelope.opened .seal{
+  opacity:0;
+}
 .envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(32deg,transparent 49.6%,#e5d2a5 50%,transparent 50.5%),linear-gradient(-32deg,transparent 49.6%,#e5d2a5 50%,transparent 50.5%);opacity:.8}
 .seal{z-index:1;width:58px;height:58px;border-radius:50%;background:linear-gradient(145deg,#d8b66b,#a97b2c);color:white;display:grid;place-items:center;font-size:26px;box-shadow:0 3px 10px #8b652c40}
 .card{background:#ffffffdc;border:1px solid #eadbb9;border-radius:18px;padding:20px;margin:15px 0;box-shadow:0 8px 24px #8d6c3010}
@@ -42,20 +70,20 @@ footer{text-align:center;color:#a28a5c;font-size:12px;margin-top:26px}
     <div class="eyebrow">یک هدیه کوچک، از ته دل</div>
     <h1>برای خاله زهرا جون</h1>
     <div class="subtitle">با کلی عشق و دلتنگی، این پاکت مخصوص توئه 💛</div>
-    <div class="envelope-area"><div class="envelope" aria-label="پاکت طلایی"><div class="seal">♥</div></div></div>
-    <div class="envelope-area">
-  <div class="envelope" id="openLetter" role="button" tabindex="0" aria-label="باز کردن نامه">
+  <div class="envelope-area">
+  <div class="envelope" id="openLetter" role="button" tabindex="0">
+    <div class="letter-inside" id="letter">
+      <h2>💌 نامه‌ای برای خاله مهربونم</h2>
+      <p>خاله زهرا جونم، روزت مبارک! 🌷</p>
+      <p>امیدوارم همیشه دلت آروم، لبت خندون و روزگارت پر از اتفاق‌های قشنگ باشه.</p>
+      <p>دوستت دارم و برات بهترین‌های دنیا رو می‌خوام.</p>
+      <strong>با عشق، از طرف امیرعباس ❤️</strong>
+    </div>
     <div class="seal">♥️</div>
   </div>
 </div>
   </header>
 
-  <section class="card hidden" id="letter">
-    <h2>💌 نامه‌ای برای خاله مهربونم</h2>
-    <p>خاله زهرا جونم، روزت مبارک! 🌷</p>
-    <p>امیدوارم همیشه دلت آروم، لبت خندون و روزگارت پر از اتفاق‌های قشنگ باشه. از ته دل آرزو می‌کنم همیشه سلامت، خوشحال و سربلند باشی و شادی مهمون همیشگی خونه و دلت بمونه.</p>
-    <p>دوستت دارم و برات بهترین‌های دنیا رو می‌خوام.</p>
-    <p><strong>با عشق، از طرف امیرعباس ❤️</strong></p>
   </section>
 
   <section class="card">
@@ -85,8 +113,7 @@ footer{text-align:center;color:#a28a5c;font-size:12px;margin-top:26px}
 <script>
 const openLetter=document.getElementById('openLetter');
 openLetter.addEventListener('click',()=>{
-  document.getElementById('letter').classList.remove('hidden');
-  openLetter.classList.add('opened');
+  openLetter.classList.toggle('opened');
 });
 document.getElementById('reveal').addEventListener('click',()=>{document.getElementById('secret').classList.remove('hidden');document.getElementById('reveal').textContent='پیام سورپرایز باز شد ❤️';});
 const target=new Date('2026-12-03T22:00:00+03:30').getTime();
