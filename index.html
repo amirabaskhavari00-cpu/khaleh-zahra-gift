@@ -84,7 +84,10 @@ footer{text-align:center;color:#a28a5c;font-size:12px;margin-top:26px}
 </main>
 <script>
 const openLetter=document.getElementById('openLetter');
-openLetter.addEventListener('click',()=>{document.getElementById('letter').classList.remove('hidden');openLetter.textContent='نامه باز شد 💛';openLetter.disabled=true;});
+openLetter.addEventListener('click',()=>{
+  document.getElementById('letter').classList.remove('hidden');
+  openLetter.classList.add('opened');
+});
 document.getElementById('reveal').addEventListener('click',()=>{document.getElementById('secret').classList.remove('hidden');document.getElementById('reveal').textContent='پیام سورپرایز باز شد ❤️';});
 const target=new Date('2026-12-03T22:00:00+03:30').getTime();
 function tick(){
